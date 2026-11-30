@@ -7,7 +7,9 @@ Six core agent skills help Duke Fuqua **MQM** students turn an alumni directory 
 3. **Prepare** for the first chat.
 4. **Follow up** with a thank-you note.
 
-Two optional skills help with the decisions around outreach. Use [LAMP](skills/lamp-prioritize/SKILL.md) to choose target employers and [3B7](skills/3b7-follow-up/SKILL.md) to track invitations that are still awaiting a reply. You confirm who to contact, review the drafts, and approve every send.
+Steve Dalton's *The 2-Hour Job Search* (second edition) inspired two optional strategies in this project. Use [LAMP](skills/lamp-prioritize/SKILL.md) to choose target employers and [3B7](skills/3b7-follow-up/SKILL.md) to follow up on invitations. [Book website](https://2hourjobsearch.com/)
+
+You confirm who to contact, review the drafts, and approve every send.
 
 The skills use the `SKILL.md` format and can be installed in **Claude Code** or **Codex**. See [Install](#install) for Claude web and desktop uploads.
 
@@ -91,7 +93,7 @@ Every skill also works on its own. For example, you can use `prepare-coffee-chat
 - **Start 3B7 once an invitation has actually gone out.** Ask `3b7-follow-up` to use your sent mail, confirmed send log, or recorded LinkedIn send date alongside the latest replies. Both checks count from the first send. At three business days, consider another person at the same company. At seven business days, review whether to follow up once with the original contact. If they agree to chat, close their cold-outreach reminders and move to scheduling.
 - **Use your calendar for due dates.** Set personal reminders without guests, using `Free` availability where supported. Allow the skill to write to your calendar when you want it to create or update events. With a read-only calendar or no connection, request an importable `.ics` file. Keep actual sends and replies in your outreach log. After a chat, use `write-thank-you-note` for the thank-you draft.
 
-LAMP and 3B7 follow Steve Dalton's [public companion material for *The 2-Hour Job Search*, second edition](https://tantor-site-assets.s3.amazonaws.com/bonus-content/N5086_2HourJob/N5086_2HourJob_BonusPDF.pdf).
+For the scoring and timing rules, see the [book's public companion guide](https://tantor-site-assets.s3.amazonaws.com/bonus-content/N5086_2HourJob/N5086_2HourJob_BonusPDF.pdf).
 
 ---
 
@@ -372,7 +374,9 @@ The agent asks you to close it first, or writes to a copy and tells you where it
 
 ## 中文快速上手
 
-六个核心 Skill 帮 MQM 同学完成 **找人 → 邀约 → 准备 → 聊后致谢**。还可以在找人前用 **LAMP** 排公司，在邀约实际发出后用 **3B7** 安排跟进。
+六个核心 Skill 帮 MQM 同学完成 **找人 → 邀约 → 准备 → 聊后致谢**。
+
+项目中的部分策略受 Steve Dalton 的《The 2-Hour Job Search》第二版启发，包括用 **LAMP** 排目标公司，以及在邀约发出后用 **3B7** 安排跟进。 [图书官网](https://2hourjobsearch.com/)
 
 CMC 整理的校友 Excel 里已有学长学姐的 **LinkedIn 链接**和基本信息，但**没有邮箱**；邮箱可以通过 **Canvas**（Fuqua 校友目录）查到。
 
