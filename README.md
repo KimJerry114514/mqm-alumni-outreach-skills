@@ -1,15 +1,15 @@
 # MQM Alumni Coffee Chat Skills
 
-Six agent skills that walk Duke Fuqua **MQM** students through the whole coffee chat process with alumni:
+Six core agent skills help Duke Fuqua **MQM** students turn an alumni directory into coffee chats.
 
 1. **Find** the right people.
 2. **Reach out** with a personal email or LinkedIn message.
 3. **Prepare** for the first chat.
 4. **Follow up** with a thank-you note.
 
-You stay in control at every step. You confirm who to contact, review every draft, and approve every send.
+Two optional skills help with the decisions around outreach. Use [LAMP](skills/lamp-prioritize/SKILL.md) to choose target employers and [3B7](skills/3b7-follow-up/SKILL.md) to track invitations that are still awaiting a reply. You confirm who to contact, review the drafts, and approve every send.
 
-They work with any coding agent that loads `SKILL.md` skills, such as **Claude Code** or **Codex**.
+The skills use the `SKILL.md` format and can be installed in **Claude Code** or **Codex**. See [Install](#install) for Claude web and desktop uploads.
 
 > 中文快速上手见 [下方](#中文快速上手)。
 
@@ -66,37 +66,40 @@ Please don't repost the directory link or file outside MQM channels, and never c
 
 ---
 
-## The six skills at a glance
+## The skills at a glance
 
 | Stage | Skill | Use it when | You give it | You get |
 | --- | --- | --- | --- | --- |
+| **Before finding alumni** · optional | [`lamp-prioritize`](skills/lamp-prioritize/SKILL.md) | You want to choose which companies to approach | Employers, roles or locations, and your preferences or chat notes | A ranked employer list and the first batch to approach |
 | **1. Find** | [`match-alumni`](skills/match-alumni/SKILL.md) | You don't know who to contact yet | Directory path and sheet; your resume, LinkedIn PDF and preferences | A new **shortlist sheet**, with a fit level and a reason for each person |
 | **1. Find** | [`collect-alumni-emails`](skills/collect-alumni-emails/SKILL.md) | Many people on your list have no email | The sheet to fill | The Email column filled in or labeled |
 | **2. Reach out** | [`draft-alumni-outreach`](skills/draft-alumni-outreach/SKILL.md) | You're ready to write invitations | Your resume, optional goal | An email and a LinkedIn message for each person, in the sheet |
 | **2. Reach out** | [`send-alumni-outreach`](skills/send-alumni-outreach/SKILL.md) | You've approved the drafts | Your Duke Outlook, signature yes/no, a test address | Emails sent and `Sent Email` marked |
+| **After sending an invitation** · optional | [`3b7-follow-up`](skills/3b7-follow-up/SKILL.md) | You're waiting for replies or need to update reminders | Actual send dates, replies, and any follow-ups already sent | A dated action list, with personal calendar reminders or an importable `.ics` file on request |
 | **3. Prepare** | [`prepare-coffee-chat`](skills/prepare-coffee-chat/SKILL.md) | Someone agreed to a **first** coffee chat | Their LinkedIn PDF, the 2–3 things you most want to learn | `Coffee Chat with <Name>.docx` prep doc |
 | **4. Follow up** | [`write-thank-you-note`](skills/write-thank-you-note/SKILL.md) | The chat just ended | Your notes from the chat | A thank-you note: email, LinkedIn or WeChat |
 
-```
- 1. FIND                       2. REACH OUT                        3. PREPARE              4. FOLLOW UP
- match-alumni ─► collect- ─►   draft-alumni- ─► send-alumni- ─►    prepare-coffee- ─►      write-thank-
-                 alumni-       outreach         outreach           chat                    you-note
-                 emails
- who to contact  fill missing  email + LinkedIn  test to yourself,  prep doc for the        thank-you note
-                 emails        per person        then real sends    first chat              within 24 hours
-```
+### Core coffee chat workflow
 
-![Workflow: 1 Find (match-alumni, collect-alumni-emails), 2 Reach out (draft-alumni-outreach, send-alumni-outreach), 3 Prepare (prepare-coffee-chat), 4 Follow up (write-thank-you-note). You confirm the shortlist, approve every send, edit the prep draft and hit send on the thank-you note.](docs/images/workflow.png)
+![Core workflow: find alumni, reach out, prepare for the first chat, and write a thank-you note.](docs/images/workflow.png)
 
 Every skill also works on its own. For example, you can use `prepare-coffee-chat` for someone you met at a career fair.
+
+### Optional employer ranking and outreach tracking
+
+- **Start with LAMP when you're choosing companies.** Ask `lamp-prioritize` to rank your list by Motivation, then Posting, then Advocacy. The default first batch is five employers. Give that list to `match-alumni` as a company preference, or revisit the ranking after a coffee chat adds information about a role or team.
+- **Start 3B7 once an invitation has actually gone out.** Ask `3b7-follow-up` to use your sent mail, confirmed send log, or recorded LinkedIn send date alongside the latest replies. Both checks count from the first send. At three business days, consider another person at the same company. At seven business days, review whether to follow up once with the original contact. If they agree to chat, close their cold-outreach reminders and move to scheduling.
+- **Use your calendar for due dates.** Set personal reminders without guests, using `Free` availability where supported. Allow the skill to write to your calendar when you want it to create or update events. With a read-only calendar or no connection, request an importable `.ics` file. Keep actual sends and replies in your outreach log. After a chat, use `write-thank-you-note` for the thank-you draft.
+
+LAMP and 3B7 follow Steve Dalton's [public companion material for *The 2-Hour Job Search*, second edition](https://tantor-site-assets.s3.amazonaws.com/bonus-content/N5086_2HourJob/N5086_2HourJob_BonusPDF.pdf).
 
 ---
 
 ## Install
 
-Pick the agent you use. All six skills are installed together.
+The Claude Code plugin and terminal installer include all eight skills. To install individual skills, copy their folders or upload their ZIPs.
 
-### Claude Code (recommended): one command
+### Claude Code plugin
 
 Inside Claude Code, type:
 
@@ -104,14 +107,14 @@ Inside Claude Code, type:
 /plugin install mqm-coffee-chat --marketplace KimJerry114514/mqm-alumni-outreach-skills
 ```
 
-On older Claude Code versions, use two commands instead:
+With Claude Code versions before 2.1.275, use two commands:
 
 ```
 /plugin marketplace add KimJerry114514/mqm-alumni-outreach-skills
 /plugin install mqm-coffee-chat@mqm-coffee-chat
 ```
 
-To get updates later: `/plugin marketplace update mqm-coffee-chat`.
+To get updates later, open `/plugin`, go to **Marketplaces**, select **mqm-coffee-chat**, and choose **Update marketplace**.
 
 ### Codex, or Claude Code without plugins: one line in Terminal
 
@@ -133,10 +136,20 @@ Any other agent's skills folder:
 curl -fsSL https://raw.githubusercontent.com/KimJerry114514/mqm-alumni-outreach-skills/main/install.sh | bash -s -- --dir /path/to/skills
 ```
 
-### ChatGPT: upload a zip
+### Claude web or desktop
 
-1. Download the skill zips from the [latest release](https://github.com/KimJerry114514/mqm-alumni-outreach-skills/releases/latest). There is one zip per skill, plus `all-skills.zip`.
-2. In ChatGPT, open **Plugins → Skills → Add**, and upload one skill zip at a time.
+Open **Customize → Skills → + → Create skill → Upload a skill** and upload one ZIP per skill. [Claude upload instructions](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+Download available ZIPs from [GitHub Releases](https://github.com/KimJerry114514/mqm-alumni-outreach-skills/releases/latest). If your release predates LAMP and 3B7, build their ZIPs from a checkout that includes the two skill folders. Run these commands from the repository root.
+
+```bash
+git archive --format=zip --output=lamp-prioritize.zip HEAD:skills lamp-prioritize
+git archive --format=zip --output=3b7-follow-up.zip HEAD:skills 3b7-follow-up
+```
+
+### ChatGPT
+
+In a workspace with Skills enabled, open **Plugins → Skills → Add → Upload from your computer**. Use individual ZIPs from [GitHub Releases](https://github.com/KimJerry114514/mqm-alumni-outreach-skills/releases/latest) or build them using the method above. [ChatGPT upload instructions](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
 
 The prep and thank-you skills work well this way. The skills that read Excel files or drive your browser work best in Claude Code or Codex.
 
@@ -151,7 +164,7 @@ For Codex, use `~/.codex/skills/` instead.
 
 After installing, **restart your agent**. You can call a skill by name ("use prepare-coffee-chat") or just describe what you want; the agent picks the right one.
 
-### What you'll need
+### What you'll need for the core MQM workflow
 
 - Your own downloaded copy of the CMC directory (`.xlsx`) or a CSV export of it.
 - Your resume (PDF, DOCX or text). Recommended: your LinkedIn profile as a PDF (your profile → **More → Save to PDF**).
@@ -322,7 +335,7 @@ It only drafts. Use `send-alumni-outreach` or your own Outlook to send it.
 
 ## Your data and privacy
 
-- **Never commit the CMC directory, CSV exports, resumes, prep docs, notes or send logs to GitHub.** They contain personal information about alumni and you. `.gitignore` here blocks `.xlsx`, `.csv`, `.pdf`, `.docx` and JSON logs.
+- **Never commit the CMC directory, CSV exports, resumes, prep docs, notes, send logs or personal calendar exports to GitHub.** They contain personal information about alumni and you. The repository ignores common local formats, including `.ics` exports.
 - Personal profiles, run logs and backups are stored outside the skills, in `~/.alumni-outreach/` (override with `ALUMNI_OUTREACH_HOME`).
 - Each student should work on **their own copy** of the directory, so shortlists, drafts and send status never mix.
 - The skills never extract passwords, cookies or tokens from your browser or mail client.
@@ -351,7 +364,7 @@ The agent asks you to close it first, or writes to a copy and tells you where it
 ## Known limits
 
 - `collect-alumni-emails` was written around the Fuqua alumni directory. It stores its run logs under a Codex-style folder (`~/Library/Application Support/Codex/alumni-email-runs/` on macOS).
-- Personalization is only as deep as what you provide. The skills don't browse alumni profiles for you, so give them the profile PDF when it matters, especially for chat prep.
+- For chat prep, give the agent a profile PDF and the questions you care about. Specific notes or a link to the person's work help it tailor the questions.
 - The CMC directory may be out of date (it says so in its own header). Drafts describe earlier roles as "earlier experience" when unsure.
 - A reply is never guaranteed. Keep your list focused and your messages genuine.
 
@@ -359,7 +372,7 @@ The agent asks you to close it first, or writes to a copy and tells you where it
 
 ## 中文快速上手
 
-这 6 个 skill 覆盖 MQM 同学和校友 coffee chat 的完整流程：**找人 → 邀约 → 准备 → 聊完跟进**。
+六个核心 Skill 帮 MQM 同学完成 **找人 → 邀约 → 准备 → 聊后致谢**。还可以在找人前用 **LAMP** 排公司，在邀约实际发出后用 **3B7** 安排跟进。
 
 CMC 整理的校友 Excel 里已有学长学姐的 **LinkedIn 链接**和基本信息，但**没有邮箱**；邮箱可以通过 **Canvas**（Fuqua 校友目录）查到。
 
@@ -384,22 +397,25 @@ CMC 整理的校友 Excel 里已有学长学姐的 **LinkedIn 链接**和基本�
 
 **安装**（装好后重启 agent）：
 - **Claude Code**：在 Claude Code 里输入 `/plugin install mqm-coffee-chat --marketplace KimJerry114514/mqm-alumni-outreach-skills`
+- **Claude 网页或桌面端**：到 **Customize → Skills → + → Create skill → Upload a skill** 逐个上传 ZIP。LAMP 和 3B7 的打包命令见 [上方](#claude-web-or-desktop)
 - **Codex 或其他 agent**：在终端粘贴 `curl -fsSL https://raw.githubusercontent.com/KimJerry114514/mqm-alumni-outreach-skills/main/install.sh | bash`
-- **ChatGPT**：从 [Releases](https://github.com/KimJerry114514/mqm-alumni-outreach-skills/releases/latest) 下载单个 skill 的 zip，在 Plugins → Skills → Add 上传
+- **ChatGPT**：在已启用 Skills 的工作区，通过 **Plugins → Skills → Add → Upload from your computer** 逐个上传 ZIP。可从 [Releases](https://github.com/KimJerry114514/mqm-alumni-outreach-skills/releases/latest) 下载已有的包。
 
 **怎么用：**
 
 | 阶段 | Skill | 对 agent 说 | 得到 |
 | --- | --- | --- | --- |
+| 选公司 · 可选 | [`lamp-prioritize`](skills/lamp-prioritize/SKILL.md) | 「结合我的目标岗位和 coffee chat 笔记，帮我重排这份公司名单」 | 按 Motivation → Posting → Advocacy 排序，默认挑出首批 5 家 |
 | 找人 | `match-alumni` | 「我想联系 MQM 校友约 coffee chat，先用 match-alumni」 | 依次回答：表格路径和 sheet → 是否已经筛好 → 简历和 LinkedIn PDF → 偏好（地区、行业、岗位、年份、人数）。得到一张新的名单 sheet，每人附匹配理由；在 `Keep?` 列填 N 剔除 |
 | 找人 | `collect-alumni-emails` | 「帮名单上没邮箱的人找邮箱」 | **开始前先在 agent 用的浏览器里登录 LinkedIn 和 FuquaWorld（Duke 账号），打开 People → Directory Search 页面（见英文部分截图），两个页面保持打开**；agent 会先确认登录状态再开始。只查名单上的人，分小批进行 |
 | 邀约 | `draft-alumni-outreach` | 「给名单写邮件和 LinkedIn 私信」 | 每人一封邮件和一条私信，只用你简历里的事实 |
 | 邀约 | `send-alumni-outreach` | 「先发一封测试到我的邮箱」，确认后「全部发送」 | 先问要不要带 Outlook 签名：带签名就在 Outlook 网页逐封发（较慢）；不带就用连接器直接发（较快）。LinkedIn 私信自己手动发 |
+| 邀约后 · 可选 | [`3b7-follow-up`](skills/3b7-follow-up/SKILL.md) | 「根据我实际发送的日期和最新回复，整理今天的 3B7，并把有效提醒加到个人日历」 | 首发后第 3 个工作日查看是否联系同公司的下一位，第 7 个工作日查看是否跟进原联系人一次。日历不可写时可导出 `.ics` |
 | 准备 | `prepare-coffee-chat` | 「帮我准备和某某的 coffee chat」，附对方 LinkedIn PDF 和你最想聊的 2–3 点 | Word 准备稿：为什么找这个人、公司背景、聊天主线、开场寒暄、1 分钟故事式自我介绍（认可过的版本每次沿用，只改最后一句）、标出 Top 4 的问题、不建议问的问题、收尾和会后清单。这是底稿，你改完它会在同一份上继续调整 |
-| 跟进 | `write-thank-you-note` | 「根据我的笔记给某某写感谢信」 | 当天或第二天发：感谢加一个具体细节 → 一两条具体收获 → 已经采取的行动 → 可选追问 → 约定之后同步进展。可选邮件、LinkedIn 或微信版本 |
+| 聊后致谢 | `write-thank-you-note` | 「根据我的笔记给某某写感谢信」 | 当天或第二天发：感谢加一个具体细节 → 一两条具体收获 → 已经采取的行动 → 可选追问 → 约定之后同步进展。可选邮件、LinkedIn 或微信版本 |
 
 **注意事项：**
-- **不要把 CMC 的 Excel、简历、准备稿、笔记或发送记录上传到 GitHub。**
+- **不要把 CMC 的 Excel、简历、准备稿、笔记、发送记录或个人日历导出文件上传到 GitHub。**
 - 每个人用自己的表格副本。
 - **LinkedIn 高频访问会被限制甚至封号**：
   - 只查名单上的人，分小批、中间留间隔；

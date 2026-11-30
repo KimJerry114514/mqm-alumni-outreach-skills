@@ -4,6 +4,7 @@
 *.csv
 *.pdf
 *.docx
+*.ics
 profiles/
 runs/
 .alumni-outreach/
