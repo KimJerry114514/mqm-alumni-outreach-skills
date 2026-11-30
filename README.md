@@ -91,6 +91,7 @@ Every skill also works on its own. For example, you can use `prepare-coffee-chat
 
 - **Start with LAMP when you're choosing companies.** Ask `lamp-prioritize` to rank your list by Motivation, then Posting, then Advocacy. The default first batch is five employers. Give that list to `match-alumni` as a company preference, or revisit the ranking after a coffee chat adds information about a role or team.
 - **Start 3B7 once an invitation has actually gone out.** Ask `3b7-follow-up` to use your sent mail, confirmed send log, or recorded LinkedIn send date alongside the latest replies. Both checks count from the first send. At three business days, consider another person at the same company. At seven business days, review whether to follow up once with the original contact. If they agree to chat, close their cold-outreach reminders and move to scheduling.
+- **Use the chat's actual end time for the thank-you deadline.** A confirmed meeting invitation gives the scheduled time. Use your confirmation or dated call notes for the actual end time. Sent mail confirms when the thank-you went out.
 - **Use Outlook Calendar for due dates.** Outlook is the default. You can specify a different calendar when asking the skill to set reminders. With write access, it sets personal reminders without guests, using `Free` availability where supported. When direct calendar access is unavailable, it can export an `.ics` file for Outlook. Keep actual sends and replies in your outreach log. After a chat, use `write-thank-you-note` for the thank-you draft. [Microsoft's Outlook import instructions](https://support.microsoft.com/en-us/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web)
 
 For the scoring and timing rules, see the [book's public companion guide](https://tantor-site-assets.s3.amazonaws.com/bonus-content/N5086_2HourJob/N5086_2HourJob_BonusPDF.pdf).
@@ -417,6 +418,8 @@ CMC 整理的校友 Excel 里已有学长学姐的 **LinkedIn 链接**和基本�
 | 邀约后 · 可选 | [`3b7-follow-up`](skills/3b7-follow-up/SKILL.md) | 「根据我实际发送的日期和最新回复，整理今天的 3B7，并设置提醒」 | 首发后第 3 个工作日查看是否联系同公司的下一位，第 7 个工作日查看是否跟进原联系人一次。默认用个人 Outlook Calendar，也可导出 `.ics` 导入 Outlook |
 | 准备 | `prepare-coffee-chat` | 「帮我准备和某某的 coffee chat」，附对方 LinkedIn PDF 和你最想聊的 2–3 点 | Word 准备稿：为什么找这个人、公司背景、聊天主线、开场寒暄、1 分钟故事式自我介绍（认可过的版本每次沿用，只改最后一句）、标出 Top 4 的问题、不建议问的问题、收尾和会后清单。这是底稿，你改完它会在同一份上继续调整 |
 | 聊后致谢 | `write-thank-you-note` | 「根据我的笔记给某某写感谢信」 | 当天或第二天发：感谢加一个具体细节 → 一两条具体收获 → 已经采取的行动 → 可选追问 → 约定之后同步进展。可选邮件、LinkedIn 或微信版本 |
+
+3B7 从邀约实际发出算起。聊后致谢则从实际结束时间算，会议邀请提供排定时段，用户确认或通话记录可核实实际结束时间。感谢信的发送时间用于确认是否已经致谢。
 
 **注意事项：**
 - **不要把 CMC 的 Excel、简历、准备稿、笔记、发送记录或个人日历导出文件上传到 GitHub。**
