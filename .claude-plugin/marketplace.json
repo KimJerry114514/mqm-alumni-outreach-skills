@@ -12,7 +12,7 @@
       "name": "mqm-coffee-chat",
       "source": "./",
       "description": "Rank employers with LAMP, find and contact alumni, track invitations with 3B7, prepare for coffee chats, and draft thank-you notes.",
-      "version": "1.2.0"
+      "version": "1.2.1"
     }
   ]
 }
