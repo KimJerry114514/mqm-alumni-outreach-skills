@@ -92,6 +92,7 @@ Every skill also works on its own. For example, you can use `prepare-coffee-chat
 - **Start with LAMP when you're choosing companies.** Ask `lamp-prioritize` to rank your list by Motivation, then Posting, then Advocacy. The default first batch is five employers. Give that list to `match-alumni` as a company preference, or revisit the ranking after a coffee chat adds information about a role or team.
 - **Start 3B7 once an invitation has actually gone out.** Ask `3b7-follow-up` to use your sent mail, confirmed send log, or recorded LinkedIn send date alongside the latest replies. Both checks count from the first send. At three business days, consider another person at the same company. At seven business days, review whether to follow up once with the original contact. If they agree to chat, close their cold-outreach reminders and move to scheduling.
 - **Use the chat's actual end time for the thank-you deadline.** A confirmed meeting invitation gives the scheduled time. Use your confirmation or dated call notes for the actual end time. Sent mail confirms when the thank-you went out.
+- **Use a monthly review to stay in touch.** The optional Harvest Cycle step records agreed follow-ups and checks for meaningful updates for the contacts you choose. A specific date or trigger takes priority.
 - **Use Outlook Calendar for due dates.** Outlook is the default. You can specify a different calendar when asking the skill to set reminders. With write access, it sets personal reminders without guests, using `Free` availability where supported. When direct calendar access is unavailable, it can export an `.ics` file for Outlook. Keep actual sends and replies in your outreach log. After a chat, use `write-thank-you-note` for the thank-you draft. [Microsoft's Outlook import instructions](https://support.microsoft.com/en-us/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web)
 
 For the scoring and timing rules, see the [book's public companion guide](https://tantor-site-assets.s3.amazonaws.com/bonus-content/N5086_2HourJob/N5086_2HourJob_BonusPDF.pdf).
@@ -420,6 +421,8 @@ CMC 整理的校友 Excel 里已有学长学姐的 **LinkedIn 链接**和基本�
 | 聊后致谢 | `write-thank-you-note` | 「根据我的笔记给某某写感谢信」 | 当天或第二天发：感谢加一个具体细节 → 一两条具体收获 → 已经采取的行动 → 可选追问 → 约定之后同步进展。可选邮件、LinkedIn 或微信版本 |
 
 3B7 从邀约实际发出算起。聊后致谢则从实际结束时间算，会议邀请提供排定时段，用户确认或通话记录可核实实际结束时间。感谢信的发送时间用于确认是否已经致谢。
+
+感谢信之后，可对你指定的联系人做每月回顾，看看有没有值得同步的进展。双方约定了日期或触发条件时，按约定跟进。
 
 **注意事项：**
 - **不要把 CMC 的 Excel、简历、准备稿、笔记、发送记录或个人日历导出文件上传到 GitHub。**

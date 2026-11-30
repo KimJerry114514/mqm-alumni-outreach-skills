@@ -33,6 +33,12 @@ description: "Run Steve Dalton’s 2nd-edition 3B7 for networking outreach. Use 
 
 同一公司有多条已到期的 3B 时，把联系新人合并为一条可执行行动，并对照已联系及计划中的联系人。一次递补完成后，记录关联的旧 3B 已处理，由新联系人的 3B 决定何时再评估下一位。当 3B、7B 都已过期时，保留原到期日，核对曾做过哪些行动，逐条给出仍适用的下一步。发送邮件或私信需要明确授权。优先回顾当前记录，再进行获授权的操作。
 
+## 聊后回顾（Harvest Cycle）
+
+- 致谢后，已有约定的联系人按双方约定的日期或触发条件安排下一步。若对方主动提供转介、双方未约定日期且用户希望跟进，可从会谈日安排约两周后的进度检查。条件型约定保留具体条件，例如「找到符合方向的岗位再发给对方」。
+- 用户选定要保持联系的人，可加入一条个人月度回顾。记录最后一次有意义的沟通、下一次检查日、未完成的约定和值得分享的进展。如果当月有实质更新，可按用户要求拟稿。暂时没有更新时，记下次检查日期。
+- 用现有跟进表和 Outlook Calendar 管理回顾。停联、求职阶段结束或用户移除联系人时，关闭对应的未来回顾。定时运行时按已确认的数据更新个人提醒，发出的消息仍以用户明确授权为准。
+
 ## 生成或设置提醒
 
 1. 输出简短行动队列，含公司、联系人或代号、状态、应做动作、原到期日和当前行动日。安排提醒时，默认使用当前用户本人的 **Outlook Calendar**。沿用已确认的 Outlook 日历，首次设置采用本人账户的默认日历。用户明确指定日历时按其指定执行。
@@ -47,4 +53,5 @@ description: "Run Steve Dalton’s 2nd-edition 3B7 for networking outreach. Use 
 ## 资料
 
 - 工作日提醒、期满结束与聊后致谢依据 [第二版公开附录，第 16–18、24–25 页](https://tantor-site-assets.s3.amazonaws.com/bonus-content/N5086_2HourJob/N5086_2HourJob_BonusPDF.pdf#page=16)。跨渠道的一次跟进见 [Steve Dalton 公开访谈](https://awesomeatyourjob.com/626-mastering-the-2-hour-job-search-that-generates-dream-interviews-with-steve-dalton/)。
+- 聊后持续跟进依据 [第二版公开附录中的 Harvest Cycle 与快速指南，第 20、26 页](https://tantor-site-assets.s3.amazonaws.com/bonus-content/N5086_2HourJob/N5086_2HourJob_BonusPDF.pdf#page=26)。
 - 联系与回复的活动日志参考 MIT 项目 [JobFlow](https://github.com/rickProdManager/jobflow)。日历去重、停联及离线导出属于本 Skill 的执行规则。
