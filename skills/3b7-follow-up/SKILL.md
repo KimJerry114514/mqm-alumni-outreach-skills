@@ -1,6 +1,6 @@
 ---
 name: 3b7-follow-up
-description: "Run Steve Dalton’s 2nd-edition 3B7 for networking outreach. Use for coffee chat follow-ups, business-day deadlines, and calendar reminders. 用于 3B7、校友外联状态和跟进提醒。"
+description: "Run Steve Dalton’s 2nd-edition 3B7 for networking outreach. Use for coffee chat follow-ups, business-day deadlines, and Outlook Calendar reminders. 用于 3B7、校友外联状态和跟进提醒。"
 ---
 
 # 3B7 外联跟进
@@ -29,9 +29,10 @@ description: "Run Steve Dalton’s 2nd-edition 3B7 for networking outreach. Use 
 
 ## 生成或设置提醒
 
-1. 输出简短行动队列，含公司、联系人或代号、状态、应做动作、原到期日和当前行动日。日历权限与用户意图都允许时，核对是否已有同一轮的提醒，再创建或更新个人提醒。提醒正文只保留行动所需信息，使用私人待办或无参与者的日历事件。
-2. 重跑时按公司 ID、联系人 ID、本轮首发记录、动作类型匹配。复用已有事件 ID，撤销已失效且由本流程创建的提醒。依据工具回执记录实际设定的日期、事件 ID 和状态。用户要求设置提醒但没有可写的日历工具时，按 [日期与提醒接口](references/reminders.md) 交付可导入的 `.ics`。不能确定时间或时区时先给日期表。
-3. 更新用户指定的跟进表或提供可复制记录。分别记录已排计划、已设提醒和实际完成的动作。跨会话沿用用户保存的跟进表或日历记录。
+1. 输出简短行动队列，含公司、联系人或代号、状态、应做动作、原到期日和当前行动日。安排提醒时，默认使用当前用户本人的 **Outlook Calendar**。沿用已确认的 Outlook 日历，首次设置采用本人账户的默认日历。用户明确指定日历时按其指定执行。
+2. 用户要求设置提醒且目标日历可写时，创建无参与者的个人事件并启用提醒。工具支持时将事件设为私人和显示为空闲。标题和正文只放行动所需信息。重跑时按公司 ID、联系人 ID、本轮首发记录、动作类型匹配，复用已有事件 ID，撤销已失效且由本流程创建的提醒。根据工具回执记录实际日期、事件 ID 和状态。
+3. 用户要求设置提醒但目标日历无法直接写入时，按 [日期与提醒接口](references/reminders.md) 交付可导入 Outlook 的 `.ics`。不能确定时间或时区时先给日期表。
+4. 更新用户指定的跟进表或提供可复制记录。分别记录已排计划、已设提醒和实际完成的动作。跨会话沿用用户保存的跟进表或日历记录。
 
 ## 示例
 

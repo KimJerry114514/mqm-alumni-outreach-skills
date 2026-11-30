@@ -22,7 +22,7 @@ python3 scripts/reminders.py dates 2026-12-21 --holiday 2026-12-25 --follow-up 2
 
 返回 `day_3b`、`day_7b`，提供实际跟进日期时另返回 `review_after_follow_up`。可重复添加 `--holiday`。工作周与周一至周五不同时，按用户实际日历计算。原日期用于审计，休假或约定日期的改期应体现在行动表。
 
-## 生成可导入日历的文件
+## 生成可导入 Outlook Calendar 的文件
 
 先用最新跟进记录筛出仍适用的待办，再填写 `reminders.json`。每条 `key` 在同一轮、同一动作内固定，包括重新安排日期时。用内部 ID 或代号；标题和描述可只放公司代号与动作。时间采用当地 `HH:MM`，时区采用 IANA 名称。用户未指定提醒时刻、且时区已确认时，可采用当地 09:00 并说明。
 
@@ -40,4 +40,6 @@ python3 scripts/reminders.py dates 2026-12-21 --holiday 2026-12-25 --follow-up 2
 python3 scripts/reminders.py ics reminders.json follow-ups.ics
 ```
 
-导出为十分钟、显示空闲的个人日历事件，附开始时提醒，不添加参与者。保持同一动作的 UID 稳定；重复导入的处理依日历客户端而定。已导入后发生改期或关闭时，有写权限就按事件 ID 更新，否则列明需在日历里调整的旧提醒。导出即完成文件生成，实际提醒以目标日历导入和应用提示为准。
+导出为十分钟、显示空闲的个人日历事件，附开始时提醒，不添加参与者。同一动作的 UID 保持稳定。
+
+在 Outlook 网页版打开 **Calendar → Add calendar → Upload from file**，选择 `.ics` 和目标日历后导入，再核对事件和提醒设置。导入的事件是当时的快照。改期或关闭时，有写权限就更新原事件，否则列明需要调整的旧提醒。 [Microsoft 导入说明](https://support.microsoft.com/en-us/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web)

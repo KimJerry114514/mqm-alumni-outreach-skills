@@ -77,7 +77,7 @@ Please don't repost the directory link or file outside MQM channels, and never c
 | **1. Find** | [`collect-alumni-emails`](skills/collect-alumni-emails/SKILL.md) | Many people on your list have no email | The sheet to fill | The Email column filled in or labeled |
 | **2. Reach out** | [`draft-alumni-outreach`](skills/draft-alumni-outreach/SKILL.md) | You're ready to write invitations | Your resume, optional goal | An email and a LinkedIn message for each person, in the sheet |
 | **2. Reach out** | [`send-alumni-outreach`](skills/send-alumni-outreach/SKILL.md) | You've approved the drafts | Your Duke Outlook, signature yes/no, a test address | Emails sent and `Sent Email` marked |
-| **After sending an invitation** · optional | [`3b7-follow-up`](skills/3b7-follow-up/SKILL.md) | You're waiting for replies or need to update reminders | Actual send dates, replies, and any follow-ups already sent | A dated action list, with personal calendar reminders or an importable `.ics` file on request |
+| **After sending an invitation** · optional | [`3b7-follow-up`](skills/3b7-follow-up/SKILL.md) | You're waiting for replies or need to update reminders | Actual send dates, replies, and any follow-ups already sent | A dated action list, with Outlook Calendar reminders or an importable `.ics` file on request |
 | **3. Prepare** | [`prepare-coffee-chat`](skills/prepare-coffee-chat/SKILL.md) | Someone agreed to a **first** coffee chat | Their LinkedIn PDF, the 2–3 things you most want to learn | `Coffee Chat with <Name>.docx` prep doc |
 | **4. Follow up** | [`write-thank-you-note`](skills/write-thank-you-note/SKILL.md) | The chat just ended | Your notes from the chat | A thank-you note: email, LinkedIn or WeChat |
 
@@ -91,7 +91,7 @@ Every skill also works on its own. For example, you can use `prepare-coffee-chat
 
 - **Start with LAMP when you're choosing companies.** Ask `lamp-prioritize` to rank your list by Motivation, then Posting, then Advocacy. The default first batch is five employers. Give that list to `match-alumni` as a company preference, or revisit the ranking after a coffee chat adds information about a role or team.
 - **Start 3B7 once an invitation has actually gone out.** Ask `3b7-follow-up` to use your sent mail, confirmed send log, or recorded LinkedIn send date alongside the latest replies. Both checks count from the first send. At three business days, consider another person at the same company. At seven business days, review whether to follow up once with the original contact. If they agree to chat, close their cold-outreach reminders and move to scheduling.
-- **Use your calendar for due dates.** Set personal reminders without guests, using `Free` availability where supported. Allow the skill to write to your calendar when you want it to create or update events. With a read-only calendar or no connection, request an importable `.ics` file. Keep actual sends and replies in your outreach log. After a chat, use `write-thank-you-note` for the thank-you draft.
+- **Use Outlook Calendar for due dates.** Outlook is the default. You can specify a different calendar when asking the skill to set reminders. With write access, it sets personal reminders without guests, using `Free` availability where supported. When direct calendar access is unavailable, it can export an `.ics` file for Outlook. Keep actual sends and replies in your outreach log. After a chat, use `write-thank-you-note` for the thank-you draft. [Microsoft's Outlook import instructions](https://support.microsoft.com/en-us/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web)
 
 For the scoring and timing rules, see the [book's public companion guide](https://tantor-site-assets.s3.amazonaws.com/bonus-content/N5086_2HourJob/N5086_2HourJob_BonusPDF.pdf).
 
@@ -414,7 +414,7 @@ CMC 整理的校友 Excel 里已有学长学姐的 **LinkedIn 链接**和基本�
 | 找人 | `collect-alumni-emails` | 「帮名单上没邮箱的人找邮箱」 | **开始前先在 agent 用的浏览器里登录 LinkedIn 和 FuquaWorld（Duke 账号），打开 People → Directory Search 页面（见英文部分截图），两个页面保持打开**；agent 会先确认登录状态再开始。只查名单上的人，分小批进行 |
 | 邀约 | `draft-alumni-outreach` | 「给名单写邮件和 LinkedIn 私信」 | 每人一封邮件和一条私信，只用你简历里的事实 |
 | 邀约 | `send-alumni-outreach` | 「先发一封测试到我的邮箱」，确认后「全部发送」 | 先问要不要带 Outlook 签名：带签名就在 Outlook 网页逐封发（较慢）；不带就用连接器直接发（较快）。LinkedIn 私信自己手动发 |
-| 邀约后 · 可选 | [`3b7-follow-up`](skills/3b7-follow-up/SKILL.md) | 「根据我实际发送的日期和最新回复，整理今天的 3B7，并把有效提醒加到个人日历」 | 首发后第 3 个工作日查看是否联系同公司的下一位，第 7 个工作日查看是否跟进原联系人一次。日历不可写时可导出 `.ics` |
+| 邀约后 · 可选 | [`3b7-follow-up`](skills/3b7-follow-up/SKILL.md) | 「根据我实际发送的日期和最新回复，整理今天的 3B7，并设置提醒」 | 首发后第 3 个工作日查看是否联系同公司的下一位，第 7 个工作日查看是否跟进原联系人一次。默认用个人 Outlook Calendar，也可导出 `.ics` 导入 Outlook |
 | 准备 | `prepare-coffee-chat` | 「帮我准备和某某的 coffee chat」，附对方 LinkedIn PDF 和你最想聊的 2–3 点 | Word 准备稿：为什么找这个人、公司背景、聊天主线、开场寒暄、1 分钟故事式自我介绍（认可过的版本每次沿用，只改最后一句）、标出 Top 4 的问题、不建议问的问题、收尾和会后清单。这是底稿，你改完它会在同一份上继续调整 |
 | 聊后致谢 | `write-thank-you-note` | 「根据我的笔记给某某写感谢信」 | 当天或第二天发：感谢加一个具体细节 → 一两条具体收获 → 已经采取的行动 → 可选追问 → 约定之后同步进展。可选邮件、LinkedIn 或微信版本 |
 
