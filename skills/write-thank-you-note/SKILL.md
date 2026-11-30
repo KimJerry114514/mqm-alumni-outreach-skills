@@ -9,6 +9,19 @@ description: Write the thank-you note after a coffee chat, from the user's own n
 
 本 skill 只写稿。用户确认后如需发送，用 `send-alumni-outreach`（邮件），LinkedIn 和微信由用户自己发。
 
+## 写之前：先查谁已经收到过感谢信
+
+单人或批量都先做这一步，批量时尤其重要。按下面顺序核对，任一处显示已发送就跳过这个人，并在回复里列出跳过了谁、依据是什么：
+
+1. **感谢信日志**：与当前作者的 `profile.json` 同目录的 `thank-you-log.json`（数组，每条有 name、email、chat_date、channel、sent_date、evidence；配置位置见 draft-alumni-outreach 的 user-setup）。按邮箱匹配，没有邮箱时按姓名加聊天日期匹配。
+2. **准备文档**：「After the chat」里 `Thank-you note sent` 一行已勾选（☑）。
+3. **已发送邮件**（有邮件连接器时）：发给对方地址、主题含 Thank / Thanks、日期在聊天当天或之后的邮件。
+
+注意事项：
+- 只有草稿、没有发送证据的，不算已发送，照常列为待写，并注明「已有草稿」。
+- 同一个人聊过不止一次时，按聊天日期判断这次聊天是否已经感谢过。
+- 证据之间矛盾（例如日志写已发、邮箱里却找不到）时，不重写也不跳过，先问用户。
+
 ## 输入（按顺序问，已有的不重复问）
 
 1. **对方是谁**：姓名、称呼、职位与公司。用过 `prepare-coffee-chat` 时直接读那份准备文档。
@@ -57,5 +70,5 @@ description: Write the thank-you note after a coffee chat, from the user's own n
 ## 写完之后
 
 - 先给用户看草稿，用户改过后在同一份草稿上继续调整，保留用户认可的内容。
-- 提醒用户在准备文档的「After the chat」里勾上「感谢信已发送」，并记下约定好的下一次分享进展的时间。
+- 用户说已经发出（或 `send-alumni-outreach` 确认发送成功）后，在 `thank-you-log.json` 里追加一条，evidence 写「user-confirmed」或发送记录 ID。准备文档没有在 Word 里打开时，把「Thank-you note sent」改成 ☑ 并注明日期和渠道，改之前先备份；文档正在打开时，提醒用户自己勾选。还要记下约定好的下一次分享进展的时间。
 - 范例结构见 [examples.md](references/examples.md)。
